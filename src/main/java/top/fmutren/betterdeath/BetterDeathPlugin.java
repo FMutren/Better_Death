@@ -5,6 +5,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 import top.fmutren.betterdeath.command.BetterDeathCommand;
 import top.fmutren.betterdeath.config.PluginConfig;
 import top.fmutren.betterdeath.core.HealthRules;
@@ -18,6 +19,7 @@ public final class BetterDeathPlugin extends JavaPlugin {
 
     private PluginConfig config;
     private HealthService healthService;
+    private BukkitTask foodTask;
     private volatile boolean craftEngineReloadSeen;
 
     @Override
@@ -27,7 +29,7 @@ public final class BetterDeathPlugin extends JavaPlugin {
         this.healthService = new HealthService(this, config);
 
         getServer().getPluginManager().registerEvents(new DeathListener(this), this);
-        getServer().getPluginManager().registerEvents(new FoodListener(this), this);
+        this.foodTask = getServer().getScheduler().runTaskTimer(this, new FoodListener(this), 1L, 1L);
         getServer().getPluginManager().registerEvents(new ItemUseListener(this), this);
         getServer().getPluginManager().registerEvents(new CraftEngineListener(this), this);
 
@@ -62,6 +64,10 @@ public final class BetterDeathPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (foodTask != null) {
+            foodTask.cancel();
+            foodTask = null;
+        }
         if (healthService != null) {
             for (Player player : Bukkit.getOnlinePlayers()) {
                 healthService.removeHealthModifier(player);
