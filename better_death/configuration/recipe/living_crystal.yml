@@ -1,0 +1,13 @@
+recipes:
+  better_death:living_crystal:
+    type: shaped
+    pattern:
+      - "AAA"
+      - "ABA"
+      - "AAA"
+    ingredients:
+      A: "minecraft:diamond"
+      B: "minecraft:nether_star"
+    result:
+      id: better_death:living_crystal
+      count: 1

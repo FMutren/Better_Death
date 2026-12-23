@@ -1,0 +1,15 @@
+name: Better_Death
+version: '1.0.0'
+main: top.fmutren.betterdeath.BetterDeathPlugin
+api-version: '1.20'
+depend: [CraftEngine]
+description: 死亡扣除生命上限；饱食度满恢复死亡计数；CraftEngine 物品提升额外生命；按比例概率保留物品
+commands:
+  betterdeath:
+    description: Better_Death 管理命令
+    usage: /betterdeath reload|info [玩家]|reset <玩家>
+    aliases: [bd]
+    permission: betterdeath.admin
+permissions:
+  betterdeath.admin:
+    default: op

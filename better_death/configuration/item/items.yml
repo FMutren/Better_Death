@@ -1,0 +1,11 @@
+item:
+  better_death:living_crystal:
+    material: PAPER
+    data:
+      item_name: 生命水晶
+      lore:
+        - 拥有生命的力量，可以提供额外的生命
+      components:
+        minecraft:rarity: epic
+      glow_color: white
+    texture: better_death:item/living_crystal

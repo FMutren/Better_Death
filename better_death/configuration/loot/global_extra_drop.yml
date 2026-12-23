@@ -1,0 +1,19 @@
+loot:
+  better_death:living_crystal_extra_drop:
+    pools:
+      - rolls: 1
+        conditions:
+          - type: random
+            value: 0.01
+        entries:
+          - type: item
+            item: better_death:living_crystal
+
+loot_sources:
+  better_death:living_crystal_container:
+    type: container
+    loot: better_death:living_crystal_extra_drop
+
+  better_death:living_crystal_vault:
+    type: vault
+    loot: better_death:living_crystal_extra_drop
