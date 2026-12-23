@@ -77,9 +77,8 @@
 
 ```yaml
 increase_heart_item:
-  - "better_death:living_crystal": 2   # CraftEngine 物品 ID: 增加的生命值
-  - "minecraft:diamond": 1
-# 空配置写 increase_heart_item: []
+  - "better_death:living_crystal": 2   # 配套资源包生命水晶：增加 2 点
+# 需要其他物品时按相同格式追加；空配置写 increase_heart_item: []
 ```
 
 - 每个列表项是一个 `"物品ID": 增加的生命值` 映射；值为正整数（增加的生命值点数，2 点 = 1 颗心）。
@@ -131,7 +130,7 @@ increase_heart_item:
 
 ## 配置
 
-首次启动会在 `plugins/Better_Death/config.yml` 生成默认配置。文件中的默认 `increase_heart_item` 为空列表 `[]`，按列表写法填入 CraftEngine 物品即可。示例：
+首次启动会在 `plugins/Better_Death/config.yml` 生成默认配置。默认已启用配套资源包中的生命水晶 `better_death:living_crystal`（每个增加 2 点额外生命），可按相同列表格式追加其他物品。示例：
 
 ```yaml
 health_loss_percentage: 10.0      # 每次死亡扣除初始生命的百分比
@@ -140,9 +139,7 @@ extra_health_limit: 6.0           # 剩余额外生命上限
 extra_life_death_cost: 2.0        # 完全抵消一次死亡计数所需点数（不足时按不足比例）
 
 increase_heart_item:
-  - "better_death:living_crystal": 2   # CraftEngine 物品 ID: 增加的生命值
-  - "minecraft:diamond": 1
-# 空配置写 increase_heart_item: []
+  - "better_death:living_crystal": 2   # 配套资源包生命水晶：增加 2 点
 
 food:
   message: "&6充盈的食物让你感到精力充沛。"
@@ -193,10 +190,10 @@ messages:
 
 仓库根目录的 `better_death/` 是与本插件配套的 CraftEngine 资源包：
 
-- 自定义物品 `better_death:living_crystal`（生命水晶），贴图位于 `resourcepack/assets/better_death/textures/item/living_crystal.png`；
+- 自定义物品 `better_death:living_crystal`（生命水晶），贴图位于 `resourcepack/assets/better_death/textures/living_crystal.png`；插件默认配置已将该物品设为额外生命物品（每个增加 2 点）；
 - 默认配方：8 个钻石（A）围住 1 个下界之星（B），合成 1 个生命水晶；
 - 战利品表 `better_death:living_crystal_extra_drop`，默认随机概率 1%，并作为 `better_death:living_crystal_container` 和 `better_death:living_crystal_vault` 两个掉落来源的奖励；
-- 物品配置中的贴图路径为 `better_death:item/living_crystal`，与 `resourcepack/` 下的贴图位置对应。
+- 物品配置中的贴图路径为 `better_death:living_crystal`，与 `resourcepack/` 下的贴图位置对应。
 
 文件夹结构遵循 CraftEngine 约定：`configuration/` 放物品、配方和战利品配置，`resourcepack/` 放客户端资源。将 `better_death/` 放进 `plugins/CraftEngine/resources/` 后，CE 重载即可识别。
 

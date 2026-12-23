@@ -8,4 +8,4 @@ item:
       components:
         minecraft:rarity: epic
       glow_color: white
-    texture: better_death:item/living_crystal
+    texture: better_death:living_crystal

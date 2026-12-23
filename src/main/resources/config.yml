@@ -38,12 +38,9 @@ extra_life_death_cost: 2.0
 
 # 仅支持列表写法；每项一个 "物品ID": 增加的生命值（正整数，2 点 = 1 颗心）
 # 支持 CraftEngine 物品 ID 和原版物品 ID；CE 中找不到时按原版物品匹配
-# 示例：
-# increase_heart_item:
-#   - "better_death:living_crystal": 2
-#   - "minecraft:diamond": 1
-# 空配置：
-increase_heart_item: []
+# 默认启用配套资源包中的生命水晶；可继续追加其他物品，空配置写 increase_heart_item: []
+increase_heart_item:
+  - "better_death:living_crystal": 2
 
 food:
   # 饱食度从不足 20 提升到 20 时：死亡计数 -1（支持小数，最低 0），并清空饱食度、饱和度和消耗度，然后发送下面的消息
